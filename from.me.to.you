@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Valentine ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: rgba(244, 244, 244, 0.46); /* neutral background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    color: #333;
+}
+
+.card {
+    background: lightgreen;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    max-width: 420px;
+    z-index: 2;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.yes {
+    background: #ff4d6d;
+    color: rgb(255, 255, 255);
+}
+
+.no {
+    background: rgb(255, 255, 255);
+    color: #ff4d6d;
+    border: 1px solid #ff4d6d;
+    position: absolute;
+}
+
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 5s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+
+input {
+    padding: 10px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <h1>🔒 Secret Page 🔒</h1>
+    <p>Enter the password to continue 💌</p>
+    <input type="password" id="password" placeholder="Password">
+    <br><br>
+    <button class="yes" onclick="unlock()">Unlock ❤️</button>
+</div>
+
+<script>
+const NAME = "Jeong";     // change name here
+const PASSWORD = "falonne";
+
+function unlock() {
+    if (document.getElementById("password").value === PASSWORD) {
+        showValentine();
+    } else {
+        alert("Wrong password 😏");
+    }
+}
+
+function showValentine() {
+    document.getElementById("card").innerHTML = `
+        <h1>❤️ For You, ${NAME} ❤️</h1>
+        <p>You make my world brighter every single day.</p>
+        <p><strong>Will you be my Valentine? 💕</strong></p>
+        <p id="countdown"></p>
+        <button class="yes" onclick="yesClicked()">Yes 💖</button>
+        <button class="no" id="noBtn">No 🙈</button>
+    `;
+    startCountdown();
+    positionNoButton();
+    moveNoButton();
+}
+
+function yesClicked() {
+    document.getElementById("card").innerHTML = `
+        <h1>🥰 It’s a YES! 🥰</h1>
+        <p>You just made my heart very happy.</p>
+    `;
+    setInterval(createHeart, 200);
+}
+
+function positionNoButton() {
+    const noBtn = document.getElementById("noBtn");
+    noBtn.style.left = "50%";
+    noBtn.style.top = "70%";
+    noBtn.style.transform = "translate(-50%, -50%)";
+}
+
+function moveNoButton() {
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseenter", () => {
+        const btnWidth = noBtn.offsetWidth;
+        const btnHeight = noBtn.offsetHeight;
+
+        const maxX = window.innerWidth - btnWidth - 20;
+        const maxY = window.innerHeight - btnHeight - 20;
+
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+        noBtn.style.transform = "none";
+    });
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 30) + "px";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+
+function startCountdown() {
+    const target = new Date("February 14, 2026 00:00:00").getTime();
+    setInterval(() => {
+        const now = new Date().getTime();
+        const diff = target - now;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        document.getElementById("countdown").innerHTML =
+            `⏳ ${days} days until Valentine’s Day 💘`;
+    }, 1000);
+}
+</script>
+
+</body>
+</html>
